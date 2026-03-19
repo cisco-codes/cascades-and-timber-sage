@@ -1,0 +1,45 @@
+# Sage / Roots WordPress — .gitignore
+# ============================================
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+public/build/
+public/hot
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local by Flywheel 
+wp-config.php
+wp-config-local.php
+
+# WordPress core 
+wp-admin/
+wp-includes/
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+wp-content/backup-db/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+npm-debug.log*
+
+# Misc
+*.zip
+*.tar.gz

@@ -1,0 +1,431 @@
+/*------------------------------------------------------------*/
+/* -- [ fonts ] -- */
+/*------------------------------------------------------------*/
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&display=swap');
+
+@import "tailwindcss";
+@source "../../app/**/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+
+/*------------------------------------------------------------*/
+/* -- [ everforest tokens ] -- */
+/*------------------------------------------------------------*/
+:root {
+  --ef-bg0:       #2d353b;
+  --ef-bg1:       #323c41;
+  --ef-bg2:       #3d484d;
+  --ef-bg3:       #475258;
+  --ef-bg4:       #4f585e;
+  --ef-fg:        #d3c6aa;
+  --ef-fg-dim:    #9da9a0;
+  --ef-green:     #a7c080;
+  --ef-aqua:      #83c092;
+  --ef-yellow:    #dbbc7f;
+  --ef-orange:    #e69d5e;
+  --ef-red:       #e67e80;
+
+  --font-display: 'VT323', monospace;
+  --font-ui:      'Silkscreen', monospace;
+  --font-body:    'Source Serif 4', Georgia, serif;
+
+  --radius-sm:    4px;
+  --radius-md:    8px;
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.35);
+  --transition:   0.2s ease;
+}
+
+/*------------------------------------------------------------*/
+/* -- [ base ] -- */
+/*------------------------------------------------------------*/
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ef-bg0);
+  color: var(--ef-fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.home {
+  font-family: var(--font-body);
+}
+
+/*------------------------------------------------------------*/
+/* -- [ buttons ] -- */
+/*------------------------------------------------------------*/
+.btn,
+.hero__btn,
+.cta_btn {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.65em 1.75em;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: opacity var(--transition);
+  white-space: nowrap;
+
+  &:hover {
+    opacity: 0.82;
+  }
+}
+
+.btn--primary,
+.hero__btn {
+  background: var(--ef-green);
+  border-color: var(--ef-green);
+  color: var(--ef-bg0);
+}
+
+.btn--accent,
+.cta_btn {
+  background: var(--ef-orange);
+  border-color: var(--ef-orange);
+  color: var(--ef-bg0);
+  min-width: 220px;
+  margin-top: 1em;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ef-fg);
+  border-color: var(--ef-bg4);
+
+  &:hover {
+    border-color: var(--ef-fg-dim);
+    opacity: 1;
+  }
+}
+
+/*------------------------------------------------------------*/
+/* -- [ header ] -- */
+/*------------------------------------------------------------*/
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ef-bg1);
+  border-bottom: 1px solid var(--ef-bg4);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.015) 3px,
+      rgba(255,255,255,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  .brand {
+    color: var(--ef-yellow);
+    font-size: 1rem;
+    padding: 0 12px;
+  }
+
+  nav a {
+    color: var(--ef-fg-dim);
+    text-decoration: none;
+    padding: 0 14px;
+    font-size: 0.7rem;
+
+    &:hover {
+      color: var(--ef-fg);
+    }
+  }
+}
+
+/*------------------------------------------------------------*/
+/* -- [ hero & cta — shared full-bleed base ] -- */
+/*------------------------------------------------------------*/
+.hero,
+.cta_banner {
+  position: relative;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: var(--ef-fg);
+  padding: 120px 40px;
+  text-align: center;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(45,53,59,0.82) 0%,
+      rgba(45,53,59,0.55) 50%,
+      rgba(45,53,59,0.75) 100%
+    );
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/*------------------------------------------------------------*/
+/* -- [ hero ] -- */
+/*------------------------------------------------------------*/
+.hero {
+  background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&auto=format&fit=crop&q=80');
+  background-position: center 40%;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  .hero__headline {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 10vw, 96px);
+    line-height: 1;
+    margin-bottom: 20px;
+    color: var(--ef-fg);
+    text-shadow: 2px 4px 0 rgba(0,0,0,0.5);
+    letter-spacing: 0.02em;
+  }
+
+  .hero__sub {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0.85;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+}
+
+/*------------------------------------------------------------*/
+/* -- [ cards & logos ] -- */
+/*------------------------------------------------------------*/
+.cards,
+.logos {
+  padding: 100px 40px;
+
+  .cards__inner,
+  .logos__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cards__title,
+  .logos__title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-bottom: 56px;
+    line-height: 1.1;
+  }
+
+  .logos__grid,
+  .cards__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+/*------------------------------------------------------------*/
+/* -- [ cards ] -- */
+/*------------------------------------------------------------*/
+.cards {
+  background: var(--ef-bg1);
+  background-image:
+    url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&auto=format&fit=crop&q=40&blur=20'),
+    linear-gradient(var(--ef-bg1), var(--ef-bg1));
+  background-blend-mode: overlay;
+
+  .cards__title {
+    color: var(--ef-yellow);
+  }
+
+  .cards__card {
+    background: var(--ef-bg2);
+    border: 1px solid var(--ef-bg4);
+    border-radius: var(--radius-md);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-card);
+    text-align: left;
+  }
+
+  .cards__icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: block;
+    line-height: 1;
+  }
+
+  .cards__card-title {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: var(--ef-green);
+  }
+
+  .cards__card-desc {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ef-fg-dim);
+  }
+}
+
+/*------------------------------------------------------------*/
+/* -- [ logos ] -- */
+/*------------------------------------------------------------*/
+.logos {
+  background: var(--ef-bg0);
+  border-top: 1px solid var(--ef-bg4);
+  border-bottom: 1px solid var(--ef-bg4);
+}
+  .logos__title {
+    color: var(--ef-aqua);
+    font-size: clamp(24px, 4vw, 40px);
+    margin-bottom: 48px;
+    opacity: 0.9;
+  }
+
+  .logos__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .company {
+    background: var(--ef-bg2);
+    border: 1px solid var(--ef-bg4);
+    border-radius: var(--radius-md);
+    padding: 28px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .company_name {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ef-fg-dim);
+    margin: 0;
+  }
+
+/*------------------------------------------------------------*/
+/* -- [ cta banner ] -- */
+/*------------------------------------------------------------*/
+.cta_banner {
+  background-image: url('https://images.unsplash.com/photo-1679060170179-c384186c87ad?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-position: center 60%;
+
+  &::before {
+    background: linear-gradient(
+      160deg,
+      rgba(45,35,35,0.88) 0%,
+      rgba(45,40,35,0.65) 50%,
+      rgba(45,35,30,0.85) 100%
+    );
+  }
+
+  .cta_headline {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 80px);
+    line-height: 1;
+    margin-bottom: 0.4em;
+    color: var(--ef-yellow);
+    text-shadow: 2px 4px 0 rgba(0,0,0,0.5);
+    letter-spacing: 0.03em;
+  }
+}
+/*------------------------------------------------------------*/
+/* -- [ footer ] -- */
+/*------------------------------------------------------------*/
+
+  .content-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 2em;
+  background: var(--ef-bg1);
+  border-top: 1px solid var(--ef-bg4);
+  font-family: var(--font-ui);
+
+  .wp-block-group__inner-container {
+    display: none;
+    }
+  }
+
+/*------------------------------------------------------------*/
+/* -- [ responsive ] -- */
+/*------------------------------------------------------------*/
+@media (max-width: 900px) {
+  .cards .cards__grid,
+  .logos .logos__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .hero,
+  .cta_banner {
+    padding: 80px 24px;
+  }
+
+  .cards,
+  .logos {
+    padding: 64px 24px;
+  }
+
+  .cards .cards__grid,
+  .logos .logos__grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    padding: 0 16px;
+    font-size: 0.65rem;
+  }
+}
